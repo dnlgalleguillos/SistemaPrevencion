@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.log
+
+# Variables de entorno con secretos (usar .env.example como plantilla)
+servidor/.env
+
+# Configuración local de Claude Code (específica de cada máquina)
+.claude/settings.local.json
+
+# Base de datos SQLite generada en tiempo de ejecución (se recrea con el seed automático)
+servidor/inspecciones.db
+servidor/inspecciones.db-wal
+servidor/inspecciones.db-shm
+
+# Fotos subidas por los usuarios durante el uso real de la app
+# (las fotos de datos de prueba h1-h8.jpg y c1/c2/c8.jpg sí se versionan)
+servidor/uploads/hallazgos/foto_*
+servidor/uploads/cierres/foto_*
