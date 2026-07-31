@@ -23,15 +23,30 @@ const RUTA_DATOS_SGI_AMBIENTAL = path.join(__dirname, '..', '..', 'base_datos', 
 const RUTA_DATOS_SGI_CALIDAD  = path.join(__dirname, '..', '..', 'base_datos', 'datos_prueba_sgi_calidad.sql');
 const RUTA_DATOS_SGI_45001    = path.join(__dirname, '..', '..', 'base_datos', 'datos_prueba_sgi_45001.sql');
 const RUTA_DATOS_SGI_FASE6    = path.join(__dirname, '..', '..', 'base_datos', 'datos_prueba_sgi_fase6.sql');
+const RUTA_DATOS_PROCEDIMIENTOS = path.join(__dirname, '..', '..', 'base_datos', 'datos_prueba_procedimientos.sql');
 
 const db = new Database(RUTA_BD);
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
+// Agrega una columna a una tabla ya existente si todavía no la tiene
+// (CREATE TABLE IF NOT EXISTS no altera tablas creadas por versiones previas del schema)
+function agregarColumnaSiNoExiste(tabla, columna, definicion) {
+  const columnas = db.prepare(`PRAGMA table_info(${tabla})`).all();
+  const existe = columnas.some((c) => c.name === columna);
+  if (!existe) {
+    db.exec(`ALTER TABLE ${tabla} ADD COLUMN ${columna} ${definicion}`);
+  }
+}
+
 function inicializarBaseDeDatos() {
   // Crea las tablas si no existen
   const schema = fs.readFileSync(RUTA_SCHEMA, 'utf-8');
   db.exec(schema);
+
+  // Migraciones sobre tablas ya existentes (procedimientos: generación con IA)
+  agregarColumnaSiNoExiste('procedimientos', 'contenido_ia', 'TEXT');
+  agregarColumnaSiNoExiste('procedimientos', 'generado_por_ia', 'INTEGER NOT NULL DEFAULT 0');
 
   // Carga los datos de prueba solo si la tabla de inspecciones está vacía
   const { total } = db.prepare('SELECT COUNT(*) AS total FROM inspecciones').get();
@@ -140,6 +155,13 @@ function inicializarBaseDeDatos() {
     const datosFase6 = fs.readFileSync(RUTA_DATOS_SGI_FASE6, 'utf-8');
     db.exec(datosFase6);
     console.log('✓ Datos iniciales de Auditorías y Revisión por la Dirección cargados correctamente.');
+  }
+
+  const { total: totalProcedimientos } = db.prepare('SELECT COUNT(*) AS total FROM procedimientos_carpetas').get();
+  if (totalProcedimientos === 0) {
+    const datosProcedimientos = fs.readFileSync(RUTA_DATOS_PROCEDIMIENTOS, 'utf-8');
+    db.exec(datosProcedimientos);
+    console.log('✓ Datos iniciales de Procedimientos de Trabajo cargados correctamente.');
   }
 }
 

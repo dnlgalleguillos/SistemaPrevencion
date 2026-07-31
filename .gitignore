@@ -1,12 +1,13 @@
 node_modules/
 dist/
 *.log
+.DS_Store
 
 # Variables de entorno con secretos (usar .env.example como plantilla)
 servidor/.env
 
-# Configuración local de Claude Code (específica de cada máquina)
-.claude/settings.local.json
+# Configuración y worktrees locales de Claude Code (específicos de cada máquina)
+.claude/
 
 # Base de datos SQLite generada en tiempo de ejecución (se recrea con el seed automático)
 servidor/inspecciones.db

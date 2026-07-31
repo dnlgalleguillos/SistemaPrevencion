@@ -4,6 +4,7 @@ import PantallaGenerando from '../../components/MatrizIPER/PantallaGenerando';
 import ResultadoGenerado from '../../components/MatrizIPER/ResultadoGenerado';
 import TablaIPER from '../../components/MatrizIPER/TablaIPER';
 import DashboardRiesgos from '../../components/MatrizIPER/DashboardRiesgos';
+import GestionProcedimientos from '../Procedimientos/GestionProcedimientos';
 import { generarIPERconIA } from '../../utils/generarIPER';
 
 // ============================================================
@@ -309,6 +310,7 @@ const TABS = [
   { id: 'listado', label: '📋 Listado', desc: 'Todas las matrices' },
   { id: 'generar', label: '✨ Generar con IA', desc: 'Nueva matriz DS N°44' },
   { id: 'dashboard', label: '📊 Dashboard', desc: 'Análisis de riesgos' },
+  { id: 'procedimientos', label: '📄 Procedimientos', desc: 'PTS de la tienda' },
   { id: 'informes', label: '📄 Informes', desc: 'Exportar' },
 ];
 
@@ -441,6 +443,7 @@ export default function GestionMatrizIPER() {
         )}
 
         {tabActivo === 'dashboard' && <DashboardRiesgos />}
+        {tabActivo === 'procedimientos' && <GestionProcedimientos />}
         {tabActivo === 'informes' && <TabInformes />}
       </div>
     </div>

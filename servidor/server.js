@@ -28,6 +28,7 @@ const peligrosIperRoutes = require('./rutas/peligrosIper');
 const cphsRoutes = require('./rutas/cphs');
 const capacitacionesRoutes = require('./rutas/capacitaciones');
 const sgiRoutes = require('./rutas/sgi');
+const procedimientosRoutes = require('./rutas/procedimientos');
 const { manejadorErrores } = require('./middleware/manejadorErrores');
 
 const app = express();
@@ -55,6 +56,7 @@ app.use('/api/peligros-iper', peligrosIperRoutes);
 app.use('/api/cphs', cphsRoutes);
 app.use('/api/capacitaciones', capacitacionesRoutes);
 app.use('/api/sgi', sgiRoutes);
+app.use('/api/procedimientos', procedimientosRoutes);
 
 app.get('/api/salud', (req, res) => res.json({ ok: true, mensaje: 'Servidor de inspecciones operativo.' }));
 

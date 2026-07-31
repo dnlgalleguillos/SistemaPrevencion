@@ -787,3 +787,48 @@ CREATE TABLE IF NOT EXISTS sgi_revision_direccion (
 
 CREATE INDEX IF NOT EXISTS idx_sgi_aud_estado ON sgi_auditorias(estado);
 CREATE INDEX IF NOT EXISTS idx_sgi_rev_fecha  ON sgi_revision_direccion(fecha);
+
+-- ============================================================
+-- PROCEDIMIENTOS DE TRABAJO SEGURO (PTS)
+-- Carpetas y procedimientos gestionables desde la UI, con
+-- subida de archivo versionada (mismo patrón que sst_carpetas/documentos)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS procedimientos_carpetas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  numero INTEGER NOT NULL,
+  nombre TEXT NOT NULL,
+  color TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS procedimientos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  carpeta_id INTEGER NOT NULL,
+  nombre TEXT NOT NULL,
+  disponible INTEGER NOT NULL DEFAULT 0,
+  fecha_version TEXT,
+  url_referencia TEXT,
+  observaciones TEXT,
+  contenido_ia TEXT,
+  generado_por_ia INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+  FOREIGN KEY (carpeta_id) REFERENCES procedimientos_carpetas(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_procedimientos_carpeta ON procedimientos(carpeta_id);
+
+CREATE TABLE IF NOT EXISTS procedimientos_archivos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  procedimiento_id INTEGER NOT NULL,
+  nombre_original TEXT NOT NULL,
+  nombre_guardado TEXT NOT NULL,
+  url TEXT NOT NULL,
+  tamaño_bytes INTEGER NOT NULL,
+  tipo_mime TEXT NOT NULL,
+  version TEXT,
+  fecha_vigencia TEXT,
+  observaciones TEXT,
+  es_actual INTEGER NOT NULL DEFAULT 1,
+  subido_por TEXT NOT NULL DEFAULT 'Daniel',
+  created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+  FOREIGN KEY (procedimiento_id) REFERENCES procedimientos(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_procedimientos_archivos_procedimiento ON procedimientos_archivos(procedimiento_id);

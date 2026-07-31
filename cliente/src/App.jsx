@@ -21,6 +21,7 @@ import GestionMatrizIPER     from './pages/MatrizIPER/GestionMatrizIPER';
 import GestionCapacitaciones from './pages/Capacitaciones/GestionCapacitaciones';
 import GestionCPHS           from './pages/CPHS/GestionCPHS';
 import GestionSGI            from './pages/SGI/GestionSGI';
+import GestionProcedimientos from './pages/Procedimientos/GestionProcedimientos';
 
 export default function App() {
   const { inspector, setInspector } = useInspectorActual();
@@ -70,6 +71,9 @@ export default function App() {
 
           {/* Módulo 9: SGI — Sistema de Gestión Integrado */}
           <Route path="/sgi"            element={<GestionSGI />} />
+
+          {/* Módulo 10: Procedimientos de Trabajo Seguro (PTS) */}
+          <Route path="/procedimientos" element={<GestionProcedimientos />} />
         </Routes>
       </Layout>
     </BrowserRouter>
